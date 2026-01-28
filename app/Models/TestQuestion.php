@@ -20,25 +20,37 @@ class TestQuestion extends Model
         return $this->hasMany(StudentAnswer::class, 'question_id');
     }
 
-    // Scope для фильтрации по классу
-    public function scopeForGrade($query, $grade)
-    {
-        return $query->where(function($q) use ($grade) {
-            $q->where('grade', $grade)
-              ->orWhereNull('grade')
-              ->orWhere('grade', '');
-        });
-    }
-
-    // Получить случайные вопросы
+    // Получить случайные вопросы для конкретного класса
     public static function getRandomQuestions($grade = null, $limit = 15)
     {
-        $query = self::query();
-        
-        if ($grade) {
-            $query->forGrade($grade);
+        // Если класс не указан, возвращаем общие вопросы
+        if (!$grade) {
+            return self::whereNull('grade')
+                ->inRandomOrder()
+                ->limit($limit)
+                ->get();
         }
-        
-        return $query->inRandomOrder()->limit($limit)->get();
+
+        // Сначала получаем вопросы для указанного класса
+        $classQuestions = self::where('grade', $grade)
+            ->inRandomOrder()
+            ->limit($limit)
+            ->get();
+
+        // Если не хватает вопросов для класса
+        if ($classQuestions->count() < $limit) {
+            $needed = $limit - $classQuestions->count();
+            
+            // Добавляем общие вопросы
+            $generalQuestions = self::whereNull('grade')
+                ->whereNotIn('id', $classQuestions->pluck('id')->toArray())
+                ->inRandomOrder()
+                ->limit($needed)
+                ->get();
+            
+            $classQuestions = $classQuestions->merge($generalQuestions);
+        }
+
+        return $classQuestions;
     }
 }
