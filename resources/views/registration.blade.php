@@ -8,7 +8,7 @@
         <h5 class="alert-heading">📌 Важная информация</h5>
         <p class="mb-0">• Каждый ученик может пройти тест только один раз<br>
            • Результаты сохраняются в базе данных<br>
-           • Тест состоит из 15 случайных вопросов по ОБЖ<br>
+           • Тест состоит из 20 случайных вопросов по ОБЖ<br>
            • Вопросы подбираются в соответствии с вашим классом</p>
     </div>
     
@@ -36,7 +36,7 @@
             <small class="text-muted">Вам будут предложены вопросы, соответствующие вашему классу</small>
         </div>
         <div class="text-center">
-            <button type="submit" class="btn btn-primary btn-lg">Начать тест (15 вопросов)</button>
+            <button type="submit" class="btn btn-primary btn-lg">Начать тест (20 вопросов)</button>
             <a href="{{ route('statistics') }}" class="btn btn-outline-secondary btn-lg ms-2">Статистика</a>
         </div>
         <p class="text-muted text-center mt-3">

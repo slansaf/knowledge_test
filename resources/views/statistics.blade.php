@@ -27,7 +27,7 @@
             <div class="card text-center">
                 <div class="card-body">
                     <h5 class="card-title">Вопросов в тесте</h5>
-                    <h2 class="display-4">15</h2>
+                    <h2 class="display-4">20</h2>
                 </div>
             </div>
         </div>
@@ -85,7 +85,7 @@
                     <div class="text-end">
                         <span class="badge bg-primary rounded-pill fs-5">{{ $student->score }}%</span>
                         <div class="mt-1">
-                            <small>{{ $student->answers->where('is_correct', true)->count() }}/15 правильных</small>
+                            <small>{{ $student->answers->where('is_correct', true)->count() }}/20 правильных</small>
                         </div>
                     </div>
                 </div>

@@ -21,7 +21,7 @@ class TestQuestion extends Model
     }
 
     // Получить случайные вопросы для конкретного класса
-    public static function getRandomQuestions($grade = null, $limit = 15)
+    public static function getRandomQuestions($grade = null, $limit = 20)
     {
         // Если класс не указан, возвращаем общие вопросы
         if (!$grade) {

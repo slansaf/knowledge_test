@@ -115,7 +115,7 @@ class TestController extends Controller
     }
 
     // Начинаем новый тест с 15 случайными вопросами
-    $questions = TestQuestion::getRandomQuestions($student->class, 15);
+    $questions = TestQuestion::getRandomQuestions($student->class, 20);
     
     // Сохраняем прогресс теста
     session([

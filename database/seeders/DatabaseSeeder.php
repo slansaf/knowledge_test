@@ -8,6 +8,8 @@ class DatabaseSeeder extends Seeder
 {
     public function run()
     {
-        $this->call(OBZQuestionsSeeder::class);
+        $this->call([
+            MilitaryAndSafetyQuestionsSeeder::class,
+        ]);
     }
 }
